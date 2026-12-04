@@ -1,7 +1,8 @@
-// The real Wilbrand/MailboxBomb generator is not connected yet.
-// This module currently exports a configuration file only.
+// Configuration export only. The real Wilbrand/MailboxBomb generator
+// is not connected yet, so this module does not create exploit files.
 (function () {
   'use strict';
+
   window.LetterBombGenerator = {
     exportConfig(config) {
       const blob = new Blob([JSON.stringify(config, null, 2)], {
@@ -10,9 +11,11 @@
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = 'letterbomb-x-config.json';
+      link.download = 'letterbomb-x-config-' + config.selectedWire + '.json';
+      document.body.appendChild(link);
       link.click();
-      URL.revokeObjectURL(url);
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
   };
 })();
