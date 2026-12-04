@@ -3,84 +3,105 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#111318">
-  <meta name="description" content="LetterBomb-X — независимый веб-интерфейс для настройки MailboxBomb под Dolphin Emulator.">
-  <title>LetterBomb-X — Wii Mailbox Tool</title>
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="LetterBomb-X — независимый веб-интерфейс MailboxBomb для Dolphin Emulator.">
+  <title>LetterBomb-X</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/validator.js" defer></script>
   <script src="js/generator.js" defer></script>
   <script src="js/app.js" defer></script>
 </head>
 <body>
-<main class="wrap">
-  <header class="top">
-    <div class="mark" aria-hidden="true">
-      <svg viewBox="0 0 48 48" fill="none">
-        <path d="M7 14a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4V14Z" fill="#F4EDE2"/>
-        <path d="m8 13 16 14 16-14" stroke="#B52F39" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="24" cy="29" r="5" fill="#C83C43" stroke="#F4EDE2" stroke-width="1.5"/>
+  <main class="page">
+    <header class="masthead">
+      <svg class="bomb-logo" viewBox="0 0 150 100" role="img" aria-label="LetterBomb rainbow bomb logo">
+        <defs>
+          <clipPath id="logoClip"><rect x="2" y="2" width="146" height="96" rx="3"/></clipPath>
+          <linearGradient id="bombMetal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#f2f2f2"/><stop offset=".48" stop-color="#858b91"/><stop offset="1" stop-color="#363b42"/>
+          </linearGradient>
+          <linearGradient id="shine" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#logoClip)">
+          <rect x="2" y="2" width="146" height="16" fill="#ed4545"/>
+          <rect x="2" y="18" width="146" height="16" fill="#f49a39"/>
+          <rect x="2" y="34" width="146" height="16" fill="#f4dc4b"/>
+          <rect x="2" y="50" width="146" height="16" fill="#61bd68"/>
+          <rect x="2" y="66" width="146" height="16" fill="#4a9bd7"/>
+          <rect x="2" y="82" width="146" height="16" fill="#9a62bc"/>
+          <path d="M2 14H148M2 30H148M2 46H148M2 62H148M2 78H148" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
+          <path d="M73 33c-19 0-33 13-33 31 0 17 14 29 33 29s34-12 34-29c0-18-15-31-34-31Z" fill="url(#bombMetal)" stroke="#555b61" stroke-width="2"/>
+          <path d="M54 45c7-8 22-12 35-5" fill="none" stroke="url(#shine)" stroke-width="8" stroke-linecap="round"/>
+          <path d="M61 35 70 27l14 1 7 8" fill="#555b61" stroke="#33383d" stroke-width="1.5"/>
+          <path d="M84 29c16-16 31-15 40-5 5 6 3 14-1 20" fill="none" stroke="#f3f3f3" stroke-width="4" stroke-linecap="round"/>
+          <path d="M122 44l4 4 5-2-2 6 4 4-6 1-3 5-2-6-6-2 5-4Z" fill="#fff5a8" stroke="#fff" stroke-width="1"/>
+          <circle cx="127" cy="51" r="13" fill="#fff" opacity=".12"/>
+        </g>
+        <rect x="2" y="2" width="146" height="96" rx="3" fill="none" stroke="#9b9b9b" stroke-opacity=".55"/>
       </svg>
-    </div>
-    <div>
-      <div class="eyebrow">Wii Message Board · Dolphin</div>
-      <div class="brand">LetterBomb-X</div>
-      <div class="sub">Custom Mailbox Tool · Web interface preview</div>
-    </div>
-  </header>
+      <h1>LetterBomb-X</h1>
+      <p class="subtitle">A custom MailboxBomb tool for Dolphin</p>
+    </header>
 
-  <div class="layout">
-    <section class="card">
-      <h2>Параметры генерации</h2>
-      <p class="hint">Заполни данные виртуальной Wii. Сейчас сайт проверяет настройки и экспортирует конфигурацию.</p>
-      <form id="configForm">
-        <label for="mac">Wireless MAC Address</label>
-        <input class="field" id="mac" name="mac" placeholder="00:1A:2B:3C:4D:5E" autocomplete="off" spellcheck="false" required>
-        <div class="small">12 шестнадцатеричных символов. Можно вводить с двоеточиями или дефисами.</div>
-
-        <div class="row">
-          <div>
-            <label for="date">Дата письма</label>
-            <input class="field" id="date" name="date" type="date" min="2000-01-01" max="2035-12-31" required>
-          </div>
-          <div>
-            <label for="menu">System Menu</label>
-            <select class="field" id="menu" name="menu">
-              <option>4.3U</option><option>4.3E</option><option>4.3J</option><option>4.3K</option>
-              <option>4.2U</option><option>4.2E</option><option>4.1U</option><option>4.1E</option>
-            </select>
-          </div>
+    <form id="configForm" novalidate>
+      <section class="form-section">
+        <h2>System Menu Version</h2>
+        <div class="region-options" role="radiogroup" aria-label="System Menu Version">
+          <label class="region-option"><input type="radio" name="menu" value="4.3U" checked><span>4.3U</span></label>
+          <label class="region-option"><input type="radio" name="menu" value="4.3E"><span>4.3E</span></label>
+          <label class="region-option"><input type="radio" name="menu" value="4.3J"><span>4.3J</span></label>
+          <label class="region-option"><input type="radio" name="menu" value="4.3K"><span>4.3K</span></label>
         </div>
+      </section>
 
-        <label for="target">Целевая среда</label>
-        <select class="field" id="target" name="target"><option value="dolphin">Dolphin Emulator</option></select>
-
-        <label for="sd">Папка виртуальной SD-карты (заметка)</label>
-        <input class="field" id="sd" name="sd" placeholder="Например: D:\\Dolphin\\WiiSD">
-        <div class="small">Браузер не может сам записать файлы в папку Dolphin. Путь сохраняется только в конфигурации.</div>
-
-        <div class="actions">
-          <button class="btn primary" type="submit">Проверить и экспортировать конфиг</button>
-          <button class="btn secondary" type="button" id="reset">Сбросить</button>
+      <section class="form-section mac-section">
+        <h2>MAC Address</h2>
+        <div class="mac-fields" aria-label="Six MAC address bytes">
+          <input class="mac-byte" id="mac0" inputmode="text" autocomplete="off" maxlength="2" aria-label="MAC byte 1" placeholder="AA" required>
+          <input class="mac-byte" id="mac1" inputmode="text" autocomplete="off" maxlength="2" aria-label="MAC byte 2" placeholder="BB" required>
+          <input class="mac-byte" id="mac2" inputmode="text" autocomplete="off" maxlength="2" aria-label="MAC byte 3" placeholder="CC" required>
+          <input class="mac-byte" id="mac3" inputmode="text" autocomplete="off" maxlength="2" aria-label="MAC byte 4" placeholder="DD" required>
+          <input class="mac-byte" id="mac4" inputmode="text" autocomplete="off" maxlength="2" aria-label="MAC byte 5" placeholder="EE" required>
+          <input class="mac-byte" id="mac5" inputmode="text" autocomplete="off" maxlength="2" aria-label="MAC byte 6" placeholder="FF" required>
         </div>
-      </form>
-      <div class="status" id="status" role="status" aria-live="polite">Ожидание ввода. Экспорт пока не создаёт exploit-файлы.</div>
-    </section>
+        <p class="field-help">Necessary to create and sign the correct file</p>
+      </section>
 
-    <aside class="card">
-      <h2>Предпросмотр письма</h2>
-      <p class="hint">Оригинальная эстетика Wii Message Board</p>
-      <div class="preview">
-        <div class="envelope">
-          <div class="env-back"></div><div class="env-flap"></div>
-          <div class="env-front"></div><div class="seal"></div>
+      <label class="bundle-option">
+        <input id="bundle" type="checkbox" checked>
+        <span>Bundle the HackMii Installer for me!</span>
+      </label>
+      <p class="bundle-help">В этой предварительной версии выбор сохраняется в конфигурации; установщик пока не добавляется в архив.</p>
+
+      <details class="advanced">
+        <summary>Дополнительные настройки MailboxBomb</summary>
+        <div class="advanced-content">
+          <label for="date">Дата сообщения</label>
+          <input class="advanced-input" id="date" name="date" type="date" min="2000-01-01" max="2035-12-31">
+          <p>Дата используется генератором Wilbrand. По умолчанию подставляется текущая дата компьютера.</p>
+          <label for="sd">Путь к папке виртуальной SD-карты (заметка)</label>
+          <input class="advanced-input" id="sd" name="sd" placeholder="Например: D:\\Dolphin\\WiiSD">
+          <p>Путь будет записан в JSON. Браузер не может напрямую сохранять файлы в папку Dolphin.</p>
         </div>
-        <strong>Mailbox Bomb</strong>
-        <p>Визуальный макет конверта. Реальное сообщение появится только после подключения совместимого генератора.</p>
+      </details>
+
+      <div class="wire-actions">
+        <button class="wire-button red-wire" type="submit" name="wire" value="red">Cut the red wire</button>
+        <button class="wire-button blue-wire" type="submit" name="wire" value="blue">Cut the blue wire</button>
       </div>
-      <div class="notice"><b>Важно:</b> это статический веб-интерфейс. Wilbrand — нативная CLI-программа; обычная HTML-страница на хостинге не может напрямую запускать .exe или записывать файлы в Dolphin. Для настоящей генерации потребуется отдельный backend либо локальный помощник.</div>
-    </aside>
-  </div>
-  <div class="foot">LetterBomb-X · независимый проект на основе MailboxBomb / Wilbrand · неофициальный инструмент</div>
-</main>
+    </form>
+
+    <div id="status" class="status" role="status" aria-live="polite">
+      <strong>LetterBomb-X preview</strong>
+      <span>Эта версия экспортирует только JSON-конфигурацию, а не готовый ZIP с exploit-файлами.</span>
+    </div>
+
+    <footer>
+      <p>LetterBomb-X is an independent project. Not affiliated with Nintendo or Team Twiizers.</p>
+      <p><a href="https://github.com/ii5601/LetterBomb-X">GitHub project</a></p>
+    </footer>
+  </main>
 </body>
 </html>
