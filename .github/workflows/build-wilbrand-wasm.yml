@@ -1,0 +1,82 @@
+name: Build Wilbrand WebAssembly
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "index.html"
+      - "css/**"
+      - "js/**"
+      - "scripts/**"
+      - ".github/workflows/build-wilbrand-wasm.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout LetterBomb-X
+        uses: actions/checkout@v4
+
+      - name: Set up Emscripten
+        uses: emscripten-core/setup-emsdk@v15
+        with:
+          version: 5.0.1
+
+      - name: Check out pinned Wilbrand source
+        run: |
+          git clone https://github.com/giantpune/mailboxbomb.git vendor/mailboxbomb
+          git -C vendor/mailboxbomb checkout e12b26c24be64627d10b79812b7b39a3db8532b7
+
+      - name: Prepare embedded data and browser entry point
+        run: |
+          python3 scripts/prepare_wilbrand.py vendor/mailboxbomb build
+          python3 scripts/embed_wilbrand_data.py vendor/mailboxbomb/data build/embedded_data.cpp
+          mkdir -p web
+
+      - name: Compile Wilbrand to WebAssembly
+        run: |
+          em++ -std=gnu++17 -O2 -DNDEBUG \
+            -DSEP='"/"' -DSEPC="'/'" \
+            -I vendor/mailboxbomb/source \
+            vendor/mailboxbomb/source/aes.cpp \
+            vendor/mailboxbomb/source/buffer.cpp \
+            vendor/mailboxbomb/source/cryptostuff.cpp \
+            vendor/mailboxbomb/source/sha1.cpp \
+            vendor/mailboxbomb/source/tools.cpp \
+            build/wilbrand_main.cpp \
+            build/wilbrand_api.cpp \
+            build/embedded_data.cpp \
+            -o web/wilbrand.js \
+            -sWASM=1 \
+            -sMODULARIZE=1 \
+            -sEXPORT_NAME=createWilbrandModule \
+            -sENVIRONMENT=web,node \
+            -sINVOKE_RUN=0 \
+            -sEXIT_RUNTIME=0 \
+            -sALLOW_MEMORY_GROWTH=1 \
+            -sINITIAL_MEMORY=33554432 \
+            -sSTACK_SIZE=2097152 \
+            -sFORCE_FILESYSTEM=1 \
+            -sEXPORTED_FUNCTIONS=_run_wilbrand \
+            -sEXPORTED_RUNTIME_METHODS=ccall,FS
+
+      - name: Smoke-test generated Wii message
+        env:
+          TZ: UTC
+        run: node scripts/smoke-test-wilbrand.cjs
+
+      - name: Commit generated WebAssembly files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add web/wilbrand.js web/wilbrand.wasm
+          if git diff --cached --quiet; then
+            echo "WebAssembly output is already up to date."
+          else
+            git commit -m "Build Wilbrand WebAssembly"
+            git push
+          fi
