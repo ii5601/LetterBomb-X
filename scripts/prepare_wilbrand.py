@@ -21,6 +21,9 @@ if "#include <sys/types.h>" not in header:
     header_path.write_text(header.replace(anchor, anchor + "\n#include <sys/types.h>", 1), encoding="utf-8")
 
 source = (upstream / "source" / "main.cpp").read_text(encoding="utf-8")
+
+# Modern Clang requires whitespace between the SEP macro and adjacent string literals.
+source = source.replace('SEP"', 'SEP "')
 old = "exit( E_Success );\n\treturn 0;"
 new = "return E_Success;"
 if source.count(old) != 1:
