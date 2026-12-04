@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Prepare the upstream Wilbrand entry point for a reusable WASM call."""
 from pathlib import Path
+import re
 import sys
 
 if len(sys.argv) != 3:
@@ -22,8 +23,8 @@ if "#include <sys/types.h>" not in header:
 
 source = (upstream / "source" / "main.cpp").read_text(encoding="utf-8")
 
-# Modern Clang requires whitespace between the SEP macro and adjacent string literals.
-source = source.replace('SEP"', 'SEP "')
+# Modern Clang requires a token boundary on both sides of the SEP macro.
+source = re.sub(r'\\bSEP\\b', ' SEP ', source)
 old = "exit( E_Success );\n\treturn 0;"
 new = "return E_Success;"
 if source.count(old) != 1:
