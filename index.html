@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111318">
+  <meta name="description" content="LetterBomb-X — независимый веб-интерфейс для настройки MailboxBomb под Dolphin Emulator.">
+  <title>LetterBomb-X — Wii Mailbox Tool</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/validator.js" defer></script>
+  <script src="js/generator.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 48 48" fill="none">
+        <path d="M7 14a4 4 0 0 1 4-4h26a4 4 0 0 1 4 4v21a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4V14Z" fill="#F4EDE2"/>
+        <path d="m8 13 16 14 16-14" stroke="#B52F39" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="24" cy="29" r="5" fill="#C83C43" stroke="#F4EDE2" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <div>
+      <div class="eyebrow">Wii Message Board · Dolphin</div>
+      <div class="brand">LetterBomb-X</div>
+      <div class="sub">Custom Mailbox Tool · Web interface preview</div>
+    </div>
+  </header>
+
+  <div class="layout">
+    <section class="card">
+      <h2>Параметры генерации</h2>
+      <p class="hint">Заполни данные виртуальной Wii. Сейчас сайт проверяет настройки и экспортирует конфигурацию.</p>
+      <form id="configForm">
+        <label for="mac">Wireless MAC Address</label>
+        <input class="field" id="mac" name="mac" placeholder="00:1A:2B:3C:4D:5E" autocomplete="off" spellcheck="false" required>
+        <div class="small">12 шестнадцатеричных символов. Можно вводить с двоеточиями или дефисами.</div>
+
+        <div class="row">
+          <div>
+            <label for="date">Дата письма</label>
+            <input class="field" id="date" name="date" type="date" min="2000-01-01" max="2035-12-31" required>
+          </div>
+          <div>
+            <label for="menu">System Menu</label>
+            <select class="field" id="menu" name="menu">
+              <option>4.3U</option><option>4.3E</option><option>4.3J</option><option>4.3K</option>
+              <option>4.2U</option><option>4.2E</option><option>4.1U</option><option>4.1E</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="target">Целевая среда</label>
+        <select class="field" id="target" name="target"><option value="dolphin">Dolphin Emulator</option></select>
+
+        <label for="sd">Папка виртуальной SD-карты (заметка)</label>
+        <input class="field" id="sd" name="sd" placeholder="Например: D:\\Dolphin\\WiiSD">
+        <div class="small">Браузер не может сам записать файлы в папку Dolphin. Путь сохраняется только в конфигурации.</div>
+
+        <div class="actions">
+          <button class="btn primary" type="submit">Проверить и экспортировать конфиг</button>
+          <button class="btn secondary" type="button" id="reset">Сбросить</button>
+        </div>
+      </form>
+      <div class="status" id="status" role="status" aria-live="polite">Ожидание ввода. Экспорт пока не создаёт exploit-файлы.</div>
+    </section>
+
+    <aside class="card">
+      <h2>Предпросмотр письма</h2>
+      <p class="hint">Оригинальная эстетика Wii Message Board</p>
+      <div class="preview">
+        <div class="envelope">
+          <div class="env-back"></div><div class="env-flap"></div>
+          <div class="env-front"></div><div class="seal"></div>
+        </div>
+        <strong>Mailbox Bomb</strong>
+        <p>Визуальный макет конверта. Реальное сообщение появится только после подключения совместимого генератора.</p>
+      </div>
+      <div class="notice"><b>Важно:</b> это статический веб-интерфейс. Wilbrand — нативная CLI-программа; обычная HTML-страница на хостинге не может напрямую запускать .exe или записывать файлы в Dolphin. Для настоящей генерации потребуется отдельный backend либо локальный помощник.</div>
+    </aside>
+  </div>
+  <div class="foot">LetterBomb-X · независимый проект на основе MailboxBomb / Wilbrand · неофициальный инструмент</div>
+</main>
+</body>
+</html>
