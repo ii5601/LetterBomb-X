@@ -10,6 +10,16 @@ upstream = Path(sys.argv[1])
 build = Path(sys.argv[2])
 build.mkdir(parents=True, exist_ok=True)
 
+# Upstream tools.h declares MkPath(..., mode_t) without including the
+# POSIX type header that defines mode_t on Emscripten.
+header_path = upstream / "source" / "tools.h"
+header = header_path.read_text(encoding="utf-8")
+if "#include <sys/types.h>" not in header:
+    anchor = "#include <iostream>"
+    if header.count(anchor) != 1:
+        raise SystemExit("Could not locate the expected include section in upstream tools.h.")
+    header_path.write_text(header.replace(anchor, anchor + "\\n#include <sys/types.h>", 1), encoding="utf-8")
+
 source = (upstream / "source" / "main.cpp").read_text(encoding="utf-8")
 old = "exit( E_Success );\n\treturn 0;"
 new = "return E_Success;"
