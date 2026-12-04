@@ -18,7 +18,7 @@ if "#include <sys/types.h>" not in header:
     anchor = "#include <iostream>"
     if header.count(anchor) != 1:
         raise SystemExit("Could not locate the expected include section in upstream tools.h.")
-    header_path.write_text(header.replace(anchor, anchor + "\\n#include <sys/types.h>", 1), encoding="utf-8")
+    header_path.write_text(header.replace(anchor, anchor + "\n#include <sys/types.h>", 1), encoding="utf-8")
 
 source = (upstream / "source" / "main.cpp").read_text(encoding="utf-8")
 old = "exit( E_Success );\n\treturn 0;"
