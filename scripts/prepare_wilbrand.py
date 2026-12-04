@@ -24,7 +24,7 @@ if "#include <sys/types.h>" not in header:
 source = (upstream / "source" / "main.cpp").read_text(encoding="utf-8")
 
 # Modern Clang requires a token boundary on both sides of the SEP macro.
-source = re.sub(r'\\bSEP\\b', ' SEP ', source)
+source = re.sub(r'\bSEP\b', ' SEP ', source)
 old = "exit( E_Success );\n\treturn 0;"
 new = "return E_Success;"
 if source.count(old) != 1:
