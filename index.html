@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="LetterBomb-X — независимый веб-интерфейс MailboxBomb для Dolphin Emulator.">
+  <meta name="description" content="LetterBomb-X — браузерный генератор MailboxBomb/Wilbrand для Dolphin Emulator.">
   <title>LetterBomb-X</title>
   <link rel="stylesheet" href="css/style.css">
   <script src="js/validator.js" defer></script>
@@ -25,24 +25,19 @@
           </linearGradient>
         </defs>
         <g clip-path="url(#logoClip)">
-          <rect x="2" y="2" width="146" height="16" fill="#ed4545"/>
-          <rect x="2" y="18" width="146" height="16" fill="#f49a39"/>
-          <rect x="2" y="34" width="146" height="16" fill="#f4dc4b"/>
-          <rect x="2" y="50" width="146" height="16" fill="#61bd68"/>
-          <rect x="2" y="66" width="146" height="16" fill="#4a9bd7"/>
-          <rect x="2" y="82" width="146" height="16" fill="#9a62bc"/>
+          <rect x="2" y="2" width="146" height="16" fill="#ed4545"/><rect x="2" y="18" width="146" height="16" fill="#f49a39"/>
+          <rect x="2" y="34" width="146" height="16" fill="#f4dc4b"/><rect x="2" y="50" width="146" height="16" fill="#61bd68"/>
+          <rect x="2" y="66" width="146" height="16" fill="#4a9bd7"/><rect x="2" y="82" width="146" height="16" fill="#9a62bc"/>
           <path d="M2 14H148M2 30H148M2 46H148M2 62H148M2 78H148" stroke="#fff" stroke-opacity=".22" stroke-width="2"/>
           <path d="M73 33c-19 0-33 13-33 31 0 17 14 29 33 29s34-12 34-29c0-18-15-31-34-31Z" fill="url(#bombMetal)" stroke="#555b61" stroke-width="2"/>
           <path d="M54 45c7-8 22-12 35-5" fill="none" stroke="url(#shine)" stroke-width="8" stroke-linecap="round"/>
           <path d="M61 35 70 27l14 1 7 8" fill="#555b61" stroke="#33383d" stroke-width="1.5"/>
           <path d="M84 29c16-16 31-15 40-5 5 6 3 14-1 20" fill="none" stroke="#f3f3f3" stroke-width="4" stroke-linecap="round"/>
           <path d="M122 44l4 4 5-2-2 6 4 4-6 1-3 5-2-6-6-2 5-4Z" fill="#fff5a8" stroke="#fff" stroke-width="1"/>
-          <circle cx="127" cy="51" r="13" fill="#fff" opacity=".12"/>
-        </g>
-        <rect x="2" y="2" width="146" height="96" rx="3" fill="none" stroke="#9b9b9b" stroke-opacity=".55"/>
+        </g><rect x="2" y="2" width="146" height="96" rx="3" fill="none" stroke="#9b9b9b" stroke-opacity=".55"/>
       </svg>
       <h1>LetterBomb-X</h1>
-      <p class="subtitle">A custom MailboxBomb tool for Dolphin</p>
+      <p class="subtitle">Wilbrand Web Generator · Dolphin Emulator</p>
     </header>
 
     <form id="configForm" novalidate>
@@ -59,31 +54,28 @@
       <section class="form-section mac-section">
         <h2>MAC Address</h2>
         <div class="mac-fields" aria-label="Six MAC address bytes">
-          <input class="mac-byte" id="mac0" inputmode="text" autocomplete="off" maxlength="2" aria-label="MAC byte 1" placeholder="AA" required>
-          <input class="mac-byte" id="mac1" inputmode="text" autocomplete="off" maxlength="2" aria-label="MAC byte 2" placeholder="BB" required>
-          <input class="mac-byte" id="mac2" inputmode="text" autocomplete="off" maxlength="2" aria-label="MAC byte 3" placeholder="CC" required>
-          <input class="mac-byte" id="mac3" inputmode="text" autocomplete="off" maxlength="2" aria-label="MAC byte 4" placeholder="DD" required>
-          <input class="mac-byte" id="mac4" inputmode="text" autocomplete="off" maxlength="2" aria-label="MAC byte 5" placeholder="EE" required>
-          <input class="mac-byte" id="mac5" inputmode="text" autocomplete="off" maxlength="2" aria-label="MAC byte 6" placeholder="FF" required>
+          <input class="mac-byte" id="mac0" autocomplete="off" maxlength="2" aria-label="MAC byte 1" placeholder="AA" required>
+          <input class="mac-byte" id="mac1" autocomplete="off" maxlength="2" aria-label="MAC byte 2" placeholder="BB" required>
+          <input class="mac-byte" id="mac2" autocomplete="off" maxlength="2" aria-label="MAC byte 3" placeholder="CC" required>
+          <input class="mac-byte" id="mac3" autocomplete="off" maxlength="2" aria-label="MAC byte 4" placeholder="DD" required>
+          <input class="mac-byte" id="mac4" autocomplete="off" maxlength="2" aria-label="MAC byte 5" placeholder="EE" required>
+          <input class="mac-byte" id="mac5" autocomplete="off" maxlength="2" aria-label="MAC byte 6" placeholder="FF" required>
         </div>
-        <p class="field-help">Necessary to create and sign the correct file</p>
+        <p class="field-help">Укажи полный Wireless MAC Address своей Wii или виртуальной Wii в Dolphin.</p>
       </section>
 
-      <label class="bundle-option">
-        <input id="bundle" type="checkbox" checked>
-        <span>Bundle the HackMii Installer for me!</span>
-      </label>
-      <p class="bundle-help">В этой предварительной версии выбор сохраняется в конфигурации; установщик пока не добавляется в архив.</p>
+      <section class="boot-section">
+        <label for="bootFile" class="boot-label">Добавить boot.elf в архив (необязательно)</label>
+        <input id="bootFile" class="file-input" type="file" accept=".elf,application/octet-stream">
+        <p class="field-help">Выбери свой boot.elf, например файл HackMii Installer. LetterBomb-X не скачивает и не распространяет установщик за тебя. Файл будет добавлен в корень ZIP.</p>
+      </section>
 
       <details class="advanced">
-        <summary>Дополнительные настройки MailboxBomb</summary>
+        <summary>Дополнительные настройки</summary>
         <div class="advanced-content">
-          <label for="date">Дата сообщения</label>
-          <input class="advanced-input" id="date" name="date" type="date" min="2000-01-01" max="2035-12-31">
-          <p>Дата используется генератором Wilbrand. По умолчанию подставляется текущая дата компьютера.</p>
-          <label for="sd">Путь к папке виртуальной SD-карты (заметка)</label>
-          <input class="advanced-input" id="sd" name="sd" placeholder="Например: D:\\Dolphin\\WiiSD">
-          <p>Путь будет записан в JSON. Браузер не может напрямую сохранять файлы в папку Dolphin.</p>
+          <label for="date">Дата письма на Wii Message Board</label>
+          <input class="advanced-input" id="date" name="date" type="date" min="2000-01-01" max="2035-12-31" required>
+          <p>Дата должна соответствовать дате/времени на Wii. Если письмо не появится, проверь соседние дни на Message Board.</p>
         </div>
       </details>
 
@@ -94,13 +86,20 @@
     </form>
 
     <div id="status" class="status" role="status" aria-live="polite">
-      <strong>LetterBomb-X preview</strong>
-      <span>Эта версия экспортирует только JSON-конфигурацию, а не готовый ZIP с exploit-файлами.</span>
+      <strong>Wilbrand engine</strong>
+      <span>Генератор WebAssembly загружается по требованию при создании архива.</span>
     </div>
 
+    <section class="instructions">
+      <h2>Что будет в ZIP</h2>
+      <p>Настоящее сообщение Wilbrand для выбранного System Menu в папке <code>private/</code>. Если добавлен <code>boot.elf</code>, он попадёт в корень архива.</p>
+      <p>Без <code>boot.elf</code> эксплойт создаст письмо, но не сможет запустить homebrew-приложение. Архив нужно распаковать в корень SD-карты или папки синхронизации SD Dolphin.</p>
+    </section>
+
     <footer>
-      <p>LetterBomb-X is an independent project. Not affiliated with Nintendo or Team Twiizers.</p>
-      <p><a href="https://github.com/ii5601/LetterBomb-X">GitHub project</a></p>
+      <p>LetterBomb-X is independent and is not affiliated with Nintendo or Team Twiizers.</p>
+      <p>Powered by <a href="https://github.com/giantpune/mailboxbomb">MailboxBomb / Wilbrand</a>.</p>
+      <p><a href="THIRD_PARTY_NOTICES.md">Third-party notices</a> · <a href="https://github.com/ii5601/LetterBomb-X">GitHub project</a></p>
     </footer>
   </main>
 </body>
